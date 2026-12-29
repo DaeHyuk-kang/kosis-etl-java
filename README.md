@@ -8,6 +8,28 @@ The goal of this project is to demonstrate how public API data can be automatica
 
 ---
 
+## Background
+
+This pipeline collects regional indicators (crime counts and population) for a system that scores housing listings. Stale data lowers users' trust in a score, so collection is automated to run daily.
+
+It started in May 2025 as a Python (pandas) script, scheduled with crontab at 04:00 every day, with the results visualized in Tableau. This repository is the Java implementation.
+
+## Scheduling
+
+The Python version was registered in crontab like this:
+
+```
+0 4 * * * /usr/bin/python3 /path/to/script.py >> /path/to/cron_log.txt 2>&1
+```
+
+To schedule the Java version the same way (keep the API key out of the repository):
+
+```
+0 4 * * * cd /path/to/kosis-etl-java && KOSIS_API_KEY=YOUR_API_KEY ./gradlew run --args="--userStatsId=YOUR_STATS_ID" >> cron_log.txt 2>&1
+```
+
+---
+
 ## Features
 
 * Collect statistical data from the **KOSIS Open API**
@@ -140,9 +162,7 @@ Example output:
 
 ## Future Improvements
 
-* Add automatic retry logic for API requests
 * Support multiple statistical tables
-* Add CSV export
 * Integrate with visualization tools (e.g., Tableau)
 
 ---
